@@ -6,8 +6,8 @@ if (carousel) {
   const currentCounter = carousel.querySelector(".carousel__current");
   const previousButton = carousel.querySelector(".carousel__previous");
   const nextButton = carousel.querySelector(".carousel__next");
-  const menuToggle = carousel.querySelector(".menu-toggle");
-  const navigation = carousel.querySelector(".navigation");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector(".navigation");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let activeIndex = 0;
   let autoplay;
@@ -116,6 +116,88 @@ if (carousel) {
 
 const branchCards = document.querySelectorAll(".branch-card");
 const branchMapDialog = document.querySelector(".branch-map-dialog");
+
+const loginDialog = document.querySelector(".login-dialog");
+
+if (loginDialog) {
+  const loginButton = document.querySelector(".navigation__login");
+  const loginClose = loginDialog.querySelector(".login-dialog__close");
+  const loginForm = loginDialog.querySelector("#login-form");
+  const registerForm = loginDialog.querySelector("#register-form");
+  const loginTitle = loginDialog.querySelector("#login-dialog-title");
+  const loginViews = loginDialog.querySelectorAll("[data-login-view]");
+  const navigation = document.querySelector(".navigation");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const registerPassword = registerForm.querySelector("#register-password");
+  const registerPasswordConfirmation = registerForm.querySelector("#register-password-confirmation");
+
+  const setLoginView = (view, focus = true) => {
+    const isRegisterView = view === "register";
+    loginForm.hidden = isRegisterView;
+    registerForm.hidden = !isRegisterView;
+    loginTitle.textContent = isRegisterView ? "Crear cuenta" : "Inicia sesión";
+    loginDialog.querySelectorAll(".login-dialog__message").forEach((message) => {
+      message.hidden = true;
+      message.textContent = "";
+    });
+
+    const activeForm = isRegisterView ? registerForm : loginForm;
+    if (focus) {
+      activeForm.querySelector("input").focus();
+    }
+  };
+
+  loginButton.addEventListener("click", () => {
+    navigation.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+    setLoginView("login");
+    loginDialog.showModal();
+  });
+
+  loginViews.forEach((button) => {
+    button.addEventListener("click", () => setLoginView(button.dataset.loginView));
+  });
+
+  loginClose.addEventListener("click", () => loginDialog.close());
+  loginDialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      loginDialog.close();
+    }
+  });
+  loginDialog.addEventListener("click", (event) => {
+    if (event.target === loginDialog) {
+      loginDialog.close();
+    }
+  });
+  loginDialog.addEventListener("close", () => {
+    loginForm.reset();
+    registerForm.reset();
+    validatePasswordConfirmation();
+    setLoginView("login", false);
+  });
+  loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const loginMessage = loginForm.querySelector(".login-dialog__message");
+    loginMessage.textContent = "El inicio de sesión requiere configurar un servicio de autenticación.";
+    loginMessage.hidden = false;
+  });
+
+  const validatePasswordConfirmation = () => {
+    const mismatch = registerPasswordConfirmation.value !== registerPassword.value;
+    registerPasswordConfirmation.setCustomValidity(mismatch ? "Las contraseñas no coinciden." : "");
+  };
+
+  registerPassword.addEventListener("input", validatePasswordConfirmation);
+  registerPasswordConfirmation.addEventListener("input", validatePasswordConfirmation);
+  registerForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const registerMessage = registerForm.querySelector(".login-dialog__message");
+    registerMessage.textContent = "El registro requiere configurar un servicio de autenticación.";
+    registerMessage.hidden = false;
+  });
+}
 
 if (branchMapDialog) {
   const branchMapTitle = branchMapDialog.querySelector("#branch-map-title");

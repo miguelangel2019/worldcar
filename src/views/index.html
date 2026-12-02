@@ -13,6 +13,29 @@
   <script src="../assets/js/script.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Worldcar, inicio">
+      <span class="brand__mark" aria-hidden="true">W</span>
+      <span class="brand__name">WORLD<span>CAR</span></span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span>
+      <span></span>
+    </button>
+    <!-- SECCION NAVEGACIÓN -->
+    <nav class="navigation" id="primary-navigation" aria-label="Navegación principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#sedes">Sedes</a>
+      <a href="#repuestos">Repuestos</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#contactos">Contactos</a>
+      <button class="navigation__login" type="button" aria-haspopup="dialog" aria-controls="login-dialog">
+        Login <span aria-hidden="true">↗</span>
+      </button>
+    </nav>
+  </header>
+
   <main>
     <section class="hero" id="inicio" aria-label="Vehículos destacados">
       <div class="carousel" aria-roledescription="carrusel" aria-label="Galería de vehículos">
@@ -34,26 +57,6 @@
           </div>
         </div>
 
-        <header class="site-header">
-          <a class="brand" href="#inicio" aria-label="Worldcar, inicio">
-            <span class="brand__mark" aria-hidden="true">W</span>
-            <span class="brand__name">WORLD<span>CAR</span></span>
-          </a>
-
-          <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation">
-            <span></span>
-            <span></span>
-          </button>
-<!-- SECCION NAVEGACIÓN -->
-          <nav class="navigation" id="primary-navigation" aria-label="Navegación principal">
-            <a href="#catalogo">Catálogo</a>
-            <a href="#sedes">Sedes</a>
-            <a href="#repuestos">Repuestos</a>
-            <a href="#testimonios">Testimonios</a>
-             <a href="#contactos">Contactos</a>
-            <a class="navigation__login" href="#login">Login <span aria-hidden="true">↗</span></a>
-          </nav>
-        </header>
 <!-- SECCION HERO -->
         <div class="hero__content">
           <p class="eyebrow"><span></span> WORLD CAR · AUTOMÓVILES DE ALTA GAMA</p>
@@ -472,6 +475,105 @@
       </div>
     </section>
   </main>
+<!-- SECCION FOOTER -->
+  <footer class="site-footer" id="fin-pagina">
+    <div class="site-footer__container">
+      <a class="brand site-footer__brand" href="#inicio" aria-label="Worldcar, volver al inicio">
+        <span class="brand__mark" aria-hidden="true">W</span>
+        <span class="brand__name">WORLD<span>CAR</span></span>
+      </a>
+
+      <p class="site-footer__copyright">&copy; 2026 Worldcar. Todos los derechos reservados.</p>
+
+      <nav class="site-footer__social" aria-label="Redes sociales">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle class="site-footer__icon-dot" cx="17.5" cy="6.5" r="1"></circle>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.9 1 14.6 1 11.4 1 9.5 2.9 9.5 6.4V9H6v4h3.5v8H14Z"></path>
+          </svg>
+        </a>
+        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.9 5.8 22H2.6l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"></path>
+          </svg>
+        </a>
+        <a href="https://wa.me/584242022020" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.1 21.7a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 1 1 8.5 4.7Zm5.4-7.3c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.8-3.3-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.3-.3-.4-.5-.5Z"></path>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <nav class="page-scroll" aria-label="Moverse por la página">
+    <a href="#inicio" aria-label="Subir al inicio de la página">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7"></path>
+      </svg>
+    </a>
+    <a href="#fin-pagina" aria-label="Bajar al final de la página">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5v14m7-7-7 7-7-7"></path>
+      </svg>
+    </a>
+  </nav>
+
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+    <div class="login-dialog__header">
+      <div>
+        <p class="login-dialog__eyebrow">WORLD CAR · ACCESO</p>
+        <h2 id="login-dialog-title">Inicia sesión</h2>
+      </div>
+      <button class="login-dialog__close" type="button" aria-label="Cerrar acceso de usuario">×</button>
+    </div>
+    <form class="login-dialog__form" id="login-form">
+      <div class="login-dialog__field">
+        <label for="login-email">Correo electrónico</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="login-dialog__field">
+        <label for="login-password">Contraseña</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="login-dialog__message" role="status" aria-live="polite" hidden></p>
+      <button class="login-dialog__submit" type="submit">Ingresar <span aria-hidden="true">↗</span></button>
+      <p class="login-dialog__switch-line">
+        ¿No tienes cuenta?
+        <button class="login-dialog__switch" type="button" data-login-view="register">Crear usuario</button>
+      </p>
+    </form>
+    <form class="login-dialog__form" id="register-form" hidden>
+      <div class="login-dialog__field">
+        <label for="register-name">Nombre completo</label>
+        <input id="register-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="login-dialog__field">
+        <label for="register-email">Correo electrónico</label>
+        <input id="register-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="login-dialog__field">
+        <label for="register-password">Contraseña (mínimo 8 caracteres)</label>
+        <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <div class="login-dialog__field">
+        <label for="register-password-confirmation">Confirmar contraseña</label>
+        <input id="register-password-confirmation" name="password_confirmation" type="password" autocomplete="new-password" required>
+      </div>
+      <p class="login-dialog__message" role="status" aria-live="polite" hidden></p>
+      <button class="login-dialog__submit" type="submit">Crear cuenta <span aria-hidden="true">↗</span></button>
+      <p class="login-dialog__switch-line">
+        ¿Ya tienes cuenta?
+        <button class="login-dialog__switch" type="button" data-login-view="login">Inicia sesión</button>
+      </p>
+    </form>
+  </dialog>
 
   <dialog class="branch-map-dialog" aria-labelledby="branch-map-title">
     <div class="branch-map-dialog__header">
